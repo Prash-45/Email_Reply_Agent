@@ -1,0 +1,15 @@
+
+[
+    {
+        "id": "profile",
+        "text": "I am a Builder ."
+    },
+    {
+        "id": "project",
+        "text": "I am building a Gmail Reply Agent using Python, Gmail API, and a local Qwen3 model."
+    },
+    {
+        "id": "communication",
+        "text": "I prefer clear, concise, and professional email communication."
+    }
+]
