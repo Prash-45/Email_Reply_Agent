@@ -4,7 +4,7 @@ import ollama
 from prompts import SYSTEM_PROMPT
 from context_builder import build_context
 from rag_mcp_client import search_knowledge_base_sync
-
+from memory_store import retrieve_memories
 
 MODEL_NAME = "qwen3:8b"
 
@@ -105,14 +105,33 @@ def generate_reply(email):
         for item in retrieved_knowledge:
             print("-", item)
 
+            # Build a query from the incoming email
+            memory_query = (
+                email.get("subject", "")
+                + "\n"
+                + email.get("body", "")
+            )
+        
+            # Retrieve relevant persistent memories
+            user_memory = retrieve_memories(
+                query=memory_query,
+                top_k=3
+            )
+        
+            print("\nRetrieved Persistent Memories:")
+            for memory in user_memory:
+                print("-", memory.get("text", ""))
+
     else:
         print("\nQwen3 decided retrieval is unnecessary.")
 
+
+    
     # 3. Assemble email and retrieved knowledge
     context = build_context(
         email=email,
         retrieved_knowledge=retrieved_knowledge,
-        user_memory={}
+        user_memory=user_memory
     )
 
     # 4. Generate the final reply
